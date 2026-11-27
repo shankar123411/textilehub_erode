@@ -79,7 +79,7 @@ let memoryProducts = [
     available_colors: 'Peacock Blue, Pastel Lavender, Coral Peach, Teal',
     price: 1450.00, price_type: 'per_piece',
     category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: '/images/saree_maroon.jpg',
+    image_url: '/images/saree_tussar.jpg',
     is_available: 1
   },
   {
@@ -90,7 +90,7 @@ let memoryProducts = [
     available_colors: 'Mango Yellow, Dark Violet, Copper Brown, Navy Blue',
     price: 980.00, price_type: 'per_piece',
     category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: '/images/saree_emerald.jpg',
+    image_url: '/images/saree_maroon.jpg',
     is_available: 1
   },
   {
@@ -101,7 +101,7 @@ let memoryProducts = [
     available_colors: 'Beige Cream, Rust Orange, Olive Grey, Maroon',
     price: 1250.00, price_type: 'per_piece',
     category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: '/images/saree_maroon.jpg',
+    image_url: '/images/saree_tussar.jpg',
     is_available: 1
   },
 
@@ -125,7 +125,7 @@ let memoryProducts = [
     available_colors: 'Classic White, Light Grey, Royal Navy, Mint Green',
     price: 290.00, price_type: 'per_meter',
     category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: '/images/shirting_linen.jpg',
+    image_url: '/images/mens_giza_shirt.jpg',
     is_available: 1
   },
   {
@@ -147,7 +147,7 @@ let memoryProducts = [
     available_colors: 'Navy-Red Check, Blue-White Micro, Green Check',
     price: 175.00, price_type: 'per_meter',
     category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: '/images/shirting_linen.jpg',
+    image_url: '/images/mens_giza_shirt.jpg',
     is_available: 1
   },
   {
@@ -171,7 +171,7 @@ let memoryProducts = [
     available_colors: 'Slim Fit / Regular Fit',
     price: 280.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: '/images/tailoring_work.jpg',
+    image_url: '/images/mens_giza_shirt.jpg',
     is_available: 1
   },
   {
@@ -182,7 +182,7 @@ let memoryProducts = [
     available_colors: 'Custom Waist & Length',
     price: 320.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: '/images/tailoring_work.jpg',
+    image_url: '/images/mens_trouser_safari.jpg',
     is_available: 1
   },
   {
@@ -204,7 +204,7 @@ let memoryProducts = [
     available_colors: 'Matching Saree Fabric',
     price: 1200.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: '/images/saree_emerald.jpg',
+    image_url: '/images/womens_aari_kurti.jpg',
     is_available: 1
   },
   {
@@ -215,7 +215,7 @@ let memoryProducts = [
     available_colors: 'Custom Body Measurement',
     price: 350.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: '/images/saree_maroon.jpg',
+    image_url: '/images/womens_aari_kurti.jpg',
     is_available: 1
   },
 
@@ -250,7 +250,7 @@ let memoryProducts = [
     available_colors: 'Blue Paisley, Maroon Floral, Geometric Gold',
     price: 580.00, price_type: 'per_piece',
     category_name: 'Nighties & Home', category_id: 4,
-    image_url: '/images/nighty_dress.jpg',
+    image_url: '/images/home_textiles.jpg',
     is_available: 1
   },
   {
@@ -261,7 +261,7 @@ let memoryProducts = [
     available_colors: 'Multi-Color Stripes (Red, Green, Yellow)',
     price: 420.00, price_type: 'per_piece',
     category_name: 'Nighties & Home', category_id: 4,
-    image_url: '/images/nighty_dress.jpg',
+    image_url: '/images/home_textiles.jpg',
     is_available: 1
   },
   {
@@ -272,7 +272,7 @@ let memoryProducts = [
     available_colors: 'Royal Blue, White, Coffee Brown',
     price: 390.00, price_type: 'per_piece',
     category_name: 'Nighties & Home', category_id: 4,
-    image_url: '/images/nighty_dress.jpg',
+    image_url: '/images/home_textiles.jpg',
     is_available: 1
   },
 
@@ -296,7 +296,7 @@ let memoryProducts = [
     available_colors: 'Navy Blue, Safety Orange, Petrol Green',
     price: 750.00, price_type: 'per_piece',
     category_name: 'Uniforms', category_id: 5,
-    image_url: '/images/uniform_set.jpg',
+    image_url: '/images/mens_trouser_safari.jpg',
     is_available: 1
   },
   {
@@ -318,7 +318,7 @@ let memoryProducts = [
     available_colors: 'Z-Black, Dark Navy, Khaki, Light Brown',
     price: 690.00, price_type: 'per_piece',
     category_name: 'Uniforms', category_id: 5,
-    image_url: '/images/shirting_linen.jpg',
+    image_url: '/images/mens_trouser_safari.jpg',
     is_available: 1
   },
   {
@@ -329,7 +329,7 @@ let memoryProducts = [
     available_colors: 'Crisp White with Black Piping, Solid Black',
     price: 540.00, price_type: 'per_piece',
     category_name: 'Uniforms', category_id: 5,
-    image_url: '/images/uniform_set.jpg',
+    image_url: '/images/tailoring_work.jpg',
     is_available: 1
   }
 ];
@@ -404,16 +404,35 @@ async function initPgDatabase(pgPool) {
         (5, 1, 'Uniforms', 'CAT-UN')
       ON CONFLICT DO NOTHING;
 
-      UPDATE products SET image_url = CASE
-        WHEN category_id = 1 AND (id % 2 = 0) THEN '/images/saree_emerald.jpg'
-        WHEN category_id = 1 THEN '/images/saree_maroon.jpg'
-        WHEN category_id = 2 THEN '/images/shirting_linen.jpg'
-        WHEN category_id = 3 THEN '/images/tailoring_work.jpg'
-        WHEN category_id = 4 THEN '/images/nighty_dress.jpg'
-        WHEN category_id = 5 THEN '/images/uniform_set.jpg'
-        ELSE '/images/saree_maroon.jpg'
+            UPDATE products SET image_url = CASE code
+        WHEN 'TX-S01' THEN '/images/saree_maroon.jpg'
+        WHEN 'TX-S02' THEN '/images/saree_emerald.jpg'
+        WHEN 'TX-S03' THEN '/images/saree_tussar.jpg'
+        WHEN 'TX-S04' THEN '/images/saree_maroon.jpg'
+        WHEN 'TX-S05' THEN '/images/saree_tussar.jpg'
+        WHEN 'TX-SH01' THEN '/images/shirting_linen.jpg'
+        WHEN 'TX-SH02' THEN '/images/mens_giza_shirt.jpg'
+        WHEN 'TX-SH03' THEN '/images/shirting_linen.jpg'
+        WHEN 'TX-SH04' THEN '/images/mens_giza_shirt.jpg'
+        WHEN 'TX-SH05' THEN '/images/shirting_linen.jpg'
+        WHEN 'TX-ST01' THEN '/images/mens_giza_shirt.jpg'
+        WHEN 'TX-ST02' THEN '/images/mens_trouser_safari.jpg'
+        WHEN 'TX-ST03' THEN '/images/tailoring_work.jpg'
+        WHEN 'TX-ST04' THEN '/images/womens_aari_kurti.jpg'
+        WHEN 'TX-ST05' THEN '/images/womens_aari_kurti.jpg'
+        WHEN 'TX-N01' THEN '/images/nighty_dress.jpg'
+        WHEN 'TX-N02' THEN '/images/nighty_dress.jpg'
+        WHEN 'TX-N03' THEN '/images/home_textiles.jpg'
+        WHEN 'TX-N04' THEN '/images/home_textiles.jpg'
+        WHEN 'TX-N05' THEN '/images/home_textiles.jpg'
+        WHEN 'TX-UN01' THEN '/images/uniform_set.jpg'
+        WHEN 'TX-UN02' THEN '/images/mens_trouser_safari.jpg'
+        WHEN 'TX-UN03' THEN '/images/uniform_set.jpg'
+        WHEN 'TX-UN04' THEN '/images/mens_trouser_safari.jpg'
+        WHEN 'TX-UN05' THEN '/images/tailoring_work.jpg'
+        ELSE image_url
       END
-      WHERE image_url IS NULL OR image_url = '' OR image_url LIKE '%unsplash.com%';
+      WHERE code LIKE 'TX-%' OR image_url IS NULL OR image_url = '' OR image_url LIKE '%unsplash.com%';
     `);
     console.log('PostgreSQL database seeded for TextileHub Erode!');
   } catch (err) {

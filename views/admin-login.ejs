@@ -36,7 +36,7 @@
 
     <div class="login-card">
         <div class="login-header">
-            <h1>🧶 TextileHub <span>Erode</span></h1>
+            <h1>TextileHub <span>Erode</span></h1>
             <p style="font-size:0.85rem; color:#94a3b8; margin-top:0.25rem;">Merchant & Production Control Panel</p>
         </div>
 
@@ -51,7 +51,7 @@
                 <label>Password</label>
                 <div style="position:relative; display:flex; align-items:center;">
                     <input type="password" id="passwordInput" class="form-input" value="mythird1" required style="width:100%; padding-right:42px;">
-                    <button type="button" onclick="const p=document.getElementById('passwordInput'); const show=p.type==='password'; p.type=show?'text':'password'; this.textContent=show?'🙈':'👁️';" style="position:absolute; right:10px; background:transparent; border:none; cursor:pointer; font-size:1.05rem;">👁️</button>
+                    <button type="button" onclick="const p=document.getElementById('passwordInput'); const show=p.type==='password'; p.type=show?'text':'password'; this.innerHTML=show?'Hide':'Show';" style="position:absolute; right:10px; background:transparent; border:none; cursor:pointer; font-size:1.05rem;">Show</button>
                 </div>
             </div>
             <button type="submit" class="btn-submit">Sign In to Control Panel</button>
