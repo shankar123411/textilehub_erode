@@ -40,144 +40,144 @@ let dbEngine = 'mysql';
 let pool;
 
 let memoryCategories = [
-  { id: 1, name: 'Silk & Soft Sarees', code: 'CAT-S' },
-  { id: 2, name: 'Linen & Cotton Shirtings', code: 'CAT-SH' },
+  { id: 1, name: 'Silk Collections (Men & Women)', code: 'CAT-S' },
+  { id: 2, name: 'Cotton & Linen (Men & Women)', code: 'CAT-C' },
   { id: 3, name: 'Tailoring & Stitching Work', code: 'CAT-ST' },
-  { id: 4, name: 'Nighties & Home', code: 'CAT-N' },
-  { id: 5, name: 'Uniforms', code: 'CAT-UN' }
+  { id: 4, name: 'Nighties, T-Shirts & Home', code: 'CAT-N' },
+  { id: 5, name: 'Uniforms & Workwear', code: 'CAT-UN' }
 ];
 
 let memoryProducts = [
-  // CATEGORY 1: SILK & SOFT SAREES (5 Authentic Products)
+  // CATEGORY 1: SILK COLLECTIONS (MEN & WOMEN - 5 Distinct Items)
   {
     id: 1, uuid: 'p01', code: 'TX-S01',
-    name: 'Pure Zari Soft Silk Saree (Erode Special)',
-    description: 'Traditional South Indian Weave with Rich Contrast Pallu & Running Blouse',
-    fabric_type: 'Soft Silk', gsm_count: '80s Count',
+    name: 'Pure Zari Kanchipuram Soft Silk Saree',
+    description: 'Traditional South Indian Bridal Silk Saree with Rich Contrast Pallu & Running Blouse',
+    fabric_type: 'Soft Mulberry Silk', gsm_count: '120s Zari Weave',
     available_colors: 'Maroon, Royal Blue, Bottle Green, Mustard Gold',
-    price: 1850.00, price_type: 'per_piece',
-    category_name: 'Silk & Soft Sarees', category_id: 1,
+    price: 2850.00, price_type: 'per_piece',
+    category_name: 'Silk Collections (Men & Women)', category_id: 1,
     image_url: '/images/saree_maroon.jpg',
     is_available: 1
   },
   {
     id: 2, uuid: 'p02', code: 'TX-S02',
-    name: 'Kanchipuram Bridal Silk Saree (Pure Copper Zari)',
-    description: 'Heavy Brocade Bridal Silk with Grand Temple Border & Gold Motif Buttas',
-    fabric_type: 'Pure Mulberry Silk', gsm_count: '120s Silk Weave',
-    available_colors: 'Crimson Red, Rani Pink, Emerald Green, Golden Yellow',
-    price: 3450.00, price_type: 'per_piece',
-    category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: '/images/saree_emerald.jpg',
+    name: 'Men\'s Pure Silk Veshti (Dhoti) & Shirt Set',
+    description: 'Traditional Erode Gold Zari Border Pure Silk Veshti with Matching Full-Sleeve Silk Shirt',
+    fabric_type: 'Pure Wedding Silk', gsm_count: 'Double Zari Border',
+    available_colors: 'Ivory Cream, Sandal Gold, Pure White',
+    price: 2250.00, price_type: 'per_set',
+    category_name: 'Silk Collections (Men & Women)', category_id: 1,
+    image_url: '/images/mens_giza_shirt.jpg',
     is_available: 1
   },
   {
     id: 3, uuid: 'p03', code: 'TX-S03',
-    name: 'Bhavani Jacquard Soft Silk Saree',
-    description: 'Featherlight Partywear Jacquard Body with Silver Floral Vines & Rich Tassels',
-    fabric_type: 'Art Silk Jacquard', gsm_count: '70s Count',
-    available_colors: 'Peacock Blue, Pastel Lavender, Coral Peach, Teal',
-    price: 1450.00, price_type: 'per_piece',
-    category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: '/images/saree_tussar.jpg',
+    name: 'Women\'s Designer Silk Salwar & Pattu Dress',
+    description: 'Festive Art Silk Anarkali & Pattu Pavadai Dress Set with Zari Woven Dupatta',
+    fabric_type: 'Jacquard Art Silk', gsm_count: '80s Silk Blend',
+    available_colors: 'Emerald Green, Wine Maroon, Royal Gold',
+    price: 1750.00, price_type: 'per_piece',
+    category_name: 'Silk Collections (Men & Women)', category_id: 1,
+    image_url: '/images/womens_aari_kurti.jpg',
     is_available: 1
   },
   {
     id: 4, uuid: 'p04', code: 'TX-S04',
-    name: 'Elampillai Traditional Soft Silk-Cotton Saree',
-    description: 'Comfort Daily Pooja & Function Wear with Thread Work Border & Contrast Pallu',
-    fabric_type: 'Silk Cotton Blend', gsm_count: '80x80 Count',
-    available_colors: 'Mango Yellow, Dark Violet, Copper Brown, Navy Blue',
-    price: 980.00, price_type: 'per_piece',
-    category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: '/images/saree_maroon.jpg',
+    name: 'Men\'s Ethnic Silk Kurta & Veshti Combo',
+    description: 'Festival & Temple Wear Silk Kurta paired with Classic Cotton-Silk Border Veshti',
+    fabric_type: 'Silk Cotton Blend', gsm_count: '90s Count',
+    available_colors: 'Champagne Gold, Maroon, Peacock Blue',
+    price: 1650.00, price_type: 'per_set',
+    category_name: 'Silk Collections (Men & Women)', category_id: 1,
+    image_url: '/images/mens_trouser_safari.jpg',
     is_available: 1
   },
   {
     id: 5, uuid: 'p05', code: 'TX-S05',
-    name: 'Semi-Tussar Digital Print Silk Saree',
+    name: 'Semi-Tussar Kalamkari Bridal Silk Saree',
     description: 'Contemporary Kalamkari & Geometric Digital Prints with Antique Zari Edge',
     fabric_type: 'Semi Tussar Silk', gsm_count: '90 GSM',
-    available_colors: 'Beige Cream, Rust Orange, Olive Grey, Maroon',
-    price: 1250.00, price_type: 'per_piece',
-    category_name: 'Silk & Soft Sarees', category_id: 1,
+    available_colors: 'Beige Cream, Rust Orange, Emerald, Maroon',
+    price: 1450.00, price_type: 'per_piece',
+    category_name: 'Silk Collections (Men & Women)', category_id: 1,
     image_url: '/images/saree_tussar.jpg',
     is_available: 1
   },
 
-  // CATEGORY 2: LINEN & COTTON SHIRTINGS (5 Authentic Products)
+  // CATEGORY 2: COTTON & LINEN COLLECTIONS (MEN & WOMEN - 5 Distinct Items)
   {
     id: 6, uuid: 'p06', code: 'TX-SH01',
-    name: 'Premium Pure Linen 60s Count Shirting',
-    description: '100% Breathable European Flax Linen Fabric for Luxury Formal & Casual Shirts',
-    fabric_type: 'Pure Flax Linen', gsm_count: '60s Lea Count',
-    available_colors: 'White, Sky Blue, Pastel Pink, Natural Olive',
-    price: 380.00, price_type: 'per_meter',
-    category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: '/images/shirting_linen.jpg',
+    name: 'Men\'s Giza Cotton Formal Shirt & Pant Set',
+    description: '100% Egyptian Giza Long-Staple Cotton Shirt paired with Tailored Twill Formal Pant',
+    fabric_type: '100% Giza Cotton', gsm_count: '80s Double Ply',
+    available_colors: 'Sky Blue & Charcoal, White & Navy, Mint & Khaki',
+    price: 1180.00, price_type: 'per_set',
+    category_name: 'Cotton & Linen (Men & Women)', category_id: 2,
+    image_url: '/images/mens_giza_shirt.jpg',
     is_available: 1
   },
   {
     id: 7, uuid: 'p07', code: 'TX-SH02',
-    name: '100% Giza Cotton Satin Shirting Fabric',
-    description: 'Silky Smooth Egyptian Giza Long-Staple Cotton for Premium Executive Wear',
-    fabric_type: '100% Giza Cotton', gsm_count: '80s Double Ply',
-    available_colors: 'Classic White, Light Grey, Royal Navy, Mint Green',
-    price: 290.00, price_type: 'per_meter',
-    category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: '/images/mens_giza_shirt.jpg',
+    name: 'Men\'s Pure Linen 60s Shirting & Trouser Fabric',
+    description: 'Breathable European Flax Linen Shirting with Matching Cotton Trouser Length',
+    fabric_type: 'Pure Flax Linen', gsm_count: '60s Lea Count',
+    available_colors: 'White, Sky Blue, Olive, Charcoal',
+    price: 420.00, price_type: 'per_meter',
+    category_name: 'Cotton & Linen (Men & Women)', category_id: 2,
+    image_url: '/images/shirting_linen.jpg',
     is_available: 1
   },
   {
     id: 8, uuid: 'p08', code: 'TX-SH03',
-    name: 'Erode Handloom Slub Khadi Cotton Fabric',
-    description: 'Authentic Textured Handloom Khadi Cotton with High Breathability & Durability',
-    fabric_type: 'Handloom Slub Cotton', gsm_count: '160 GSM',
-    available_colors: 'Indigo Blue, Khaki Brown, Off-White, Charcoal',
-    price: 195.00, price_type: 'per_meter',
-    category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: '/images/shirting_linen.jpg',
+    name: 'Women\'s Pure Cotton Kurti & Palazzo Dress',
+    description: 'Breathable Erode Combed Cotton Daily & Office Wear Straight Kurti with Palazzo',
+    fabric_type: '100% Combed Cotton', gsm_count: '140 GSM',
+    available_colors: 'Pastel Lavender, Teal Blue, Mustard, Rose Pink',
+    price: 790.00, price_type: 'per_set',
+    category_name: 'Cotton & Linen (Men & Women)', category_id: 2,
+    image_url: '/images/nighty_dress.jpg',
     is_available: 1
   },
   {
     id: 9, uuid: 'p09', code: 'TX-SH04',
-    name: 'Yarn-Dyed Melange Check Cotton Fabric',
-    description: 'Wrinkle-resistant Micro Check Weave for Everyday Office & Casual Shirts',
-    fabric_type: 'Poly-Cotton Blend', gsm_count: '50s Combed Yarn',
-    available_colors: 'Navy-Red Check, Blue-White Micro, Green Check',
-    price: 175.00, price_type: 'per_meter',
-    category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: '/images/mens_giza_shirt.jpg',
+    name: 'Girls\' Handloom Cotton Churidhar & Dupatta Dress',
+    description: 'Soft Woven Handloom Cotton Top, Bottom & Printed Dupatta Unstitched/Stitched Set',
+    fabric_type: 'Handloom Slub Cotton', gsm_count: '150 GSM',
+    available_colors: 'Coral Peach, Emerald, Indigo Blue',
+    price: 850.00, price_type: 'per_set',
+    category_name: 'Cotton & Linen (Men & Women)', category_id: 2,
+    image_url: '/images/saree_emerald.jpg',
     is_available: 1
   },
   {
     id: 10, uuid: 'p10', code: 'TX-SH05',
-    name: 'Indigo Dobby Structure Shirting Fabric',
-    description: 'Rich Indigo Dobby Textured Weave with Natural Color Retention',
-    fabric_type: '100% Combed Cotton', gsm_count: '145 GSM',
-    available_colors: 'Dark Indigo, Washed Denim Blue, Sky Dobby',
-    price: 240.00, price_type: 'per_meter',
-    category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: '/images/shirting_linen.jpg',
+    name: 'Men\'s Combed Cotton Polo & Round-Neck T-Shirts',
+    description: '200 GSM Bio-Washed Pique Polo & Crew-Neck Wholesale T-Shirts (Bulk Lot)',
+    fabric_type: '100% Bio-Washed Cotton', gsm_count: '200 GSM Pique',
+    available_colors: 'Navy, Black, Olive, Heather Grey, White',
+    price: 260.00, price_type: 'per_piece',
+    category_name: 'Cotton & Linen (Men & Women)', category_id: 2,
+    image_url: '/images/mens_trouser_safari.jpg',
     is_available: 1
   },
 
-  // CATEGORY 3: TAILORING & STITCHING WORK (5 Authentic Services)
+  // CATEGORY 3: TAILORING & STITCHING WORK (5 Distinct Services)
   {
     id: 11, uuid: 'p11', code: 'TX-ST01',
-    name: 'Double-Needle Executive Formal Shirt Stitching',
-    description: 'Precision Machine Cut Collar, French Placket & Interlock Double Stitching',
+    name: 'Men\'s Executive Formal Shirt Stitching',
+    description: 'Precision Machine Cut Collar, French Placket & Double-Needle Stitching',
     fabric_type: 'Garment Stitching', gsm_count: 'Master Tailor Cut',
     available_colors: 'Slim Fit / Regular Fit',
     price: 280.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: '/images/mens_giza_shirt.jpg',
+    image_url: '/images/tailoring_work.jpg',
     is_available: 1
   },
   {
     id: 12, uuid: 'p12', code: 'TX-ST02',
-    name: 'Custom Formal Trouser / Pant Tailoring Work',
-    description: 'Cross Pocket, Waistband Canvas Grip & Heavy Hem Finishing for Men',
+    name: 'Men\'s Formal Trouser & Pant Tailoring',
+    description: 'Cross Pocket, Waistband Canvas Grip & Heavy Hem Finishing',
     fabric_type: 'Trouser Stitching', gsm_count: 'Commercial Grade',
     available_colors: 'Custom Waist & Length',
     price: 320.00, price_type: 'per_stitching',
@@ -187,18 +187,18 @@ let memoryProducts = [
   },
   {
     id: 13, uuid: 'p13', code: 'TX-ST03',
-    name: 'School & Industrial Uniform Bulk Stitching (Per Set)',
-    description: 'Bulk Production Job Work for Schools, Colleges & Industrial Factories',
+    name: 'School & Industrial Uniform Bulk Stitching',
+    description: 'Bulk Production Job Work for Schools, Colleges & Factories',
     fabric_type: 'Bulk Job Work', gsm_count: 'Industrial 5-Thread',
     available_colors: 'Any Standard Uniform',
     price: 180.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: '/images/tailoring_work.jpg',
+    image_url: '/images/uniform_set.jpg',
     is_available: 1
   },
   {
     id: 14, uuid: 'p14', code: 'TX-ST04',
-    name: 'Bridal Blouse Aari Embroidery & Maggam Work',
+    name: 'Women\'s Bridal Blouse Aari & Maggam Embroidery',
     description: 'Handcrafted Zardozi, Kundan Beads & Thread Embroidery Designer Blouse',
     fabric_type: 'Hand Embroidery & Stitch', gsm_count: 'Artisan Work',
     available_colors: 'Matching Saree Fabric',
@@ -209,58 +209,58 @@ let memoryProducts = [
   },
   {
     id: 15, uuid: 'p15', code: 'TX-ST05',
-    name: 'Ladies Kurti & Salwar Suit Custom Tailoring',
-    description: 'Designer Neck Pattern, Piping Finish & Overlock Lining Stitch for Women',
+    name: 'Girls\' Designer Kurti & Salwar Custom Tailoring',
+    description: 'Designer Neck Pattern, Piping Finish & Overlock Lining Stitch',
     fabric_type: 'Women Tailoring', gsm_count: 'Overlock Seam',
-    available_colors: 'Custom Body Measurement',
+    available_colors: 'Custom Measurement',
     price: 350.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: '/images/womens_aari_kurti.jpg',
+    image_url: '/images/nighty_dress.jpg',
     is_available: 1
   },
 
-  // CATEGORY 4: NIGHTIES & HOME (5 Authentic Products)
+  // CATEGORY 4: NIGHTIES, T-SHIRTS & HOME (5 Distinct Items)
   {
     id: 16, uuid: 'p16', code: 'TX-N01',
-    name: 'Pure Erode 100% Cotton Printed Nighty',
-    description: 'Soft breathable daily wear printed cotton nighty with guaranteed fast colors',
+    name: 'Women\'s Erode 100% Cotton Floral Nighty',
+    description: 'Soft Breathable Daily Wear Printed Cotton Nighty with Guaranteed Fast Colors',
     fabric_type: '100% Pure Cotton', gsm_count: '140 GSM',
-    available_colors: 'Floral Pink, Cyan, Violet, Maroon',
+    available_colors: 'Lavender, Cyan, Rose Pink, Maroon',
     price: 290.00, price_type: 'per_piece',
-    category_name: 'Nighties & Home', category_id: 4,
+    category_name: 'Nighties, T-Shirts & Home', category_id: 4,
     image_url: '/images/nighty_dress.jpg',
     is_available: 1
   },
   {
     id: 17, uuid: 'p17', code: 'TX-N02',
-    name: 'Maternity & Feeding Zip Cotton Nighty',
-    description: 'Concealed Dual Vertical Zips for Easy Nursing, Extra Flare & Deep Pockets',
+    name: 'Women\'s Feeding Zip & Loungewear Nighty',
+    description: 'Concealed Dual Vertical Zips for Nursing, Extra Flare & Deep Side Pockets',
     fabric_type: 'Super Combed Cotton', gsm_count: '150 GSM',
-    available_colors: 'Teal Blue, Mustard, Berry Pink, Indigo',
+    available_colors: 'Teal Blue, Mustard, Berry Pink',
     price: 350.00, price_type: 'per_piece',
-    category_name: 'Nighties & Home', category_id: 4,
-    image_url: '/images/nighty_dress.jpg',
+    category_name: 'Nighties, T-Shirts & Home', category_id: 4,
+    image_url: '/images/womens_aari_kurti.jpg',
     is_available: 1
   },
   {
     id: 18, uuid: 'p18', code: 'TX-N03',
-    name: 'Heavy Cotton Double Bedspread (90x100 inch)',
-    description: 'Traditional Erode Jacquard Woven Double Bedsheet with 2 Pillow Covers',
-    fabric_type: '100% Woven Cotton', gsm_count: '240 GSM Heavy',
-    available_colors: 'Blue Paisley, Maroon Floral, Geometric Gold',
-    price: 580.00, price_type: 'per_piece',
-    category_name: 'Nighties & Home', category_id: 4,
-    image_url: '/images/home_textiles.jpg',
+    name: 'Unisex 180 GSM Oversized Cotton T-Shirt',
+    description: 'Drop-Shoulder Combed Cotton Casual T-Shirt for Men & Women Bulk Orders',
+    fabric_type: '100% Single Jersey Cotton', gsm_count: '180 GSM',
+    available_colors: 'Jet Black, Off-White, Sage Green, Navy',
+    price: 295.00, price_type: 'per_piece',
+    category_name: 'Nighties, T-Shirts & Home', category_id: 4,
+    image_url: '/images/shirting_linen.jpg',
     is_available: 1
   },
   {
     id: 19, uuid: 'p19', code: 'TX-N04',
-    name: 'Bhavani Jamakkalam Pure Cotton Floor Carpet',
-    description: 'Famous Bhavani Striped Handloom Jamakkalam Carpet for Home & Functions',
-    fabric_type: 'Heavy Handloom Cotton', gsm_count: '400 GSM Floor Weave',
-    available_colors: 'Multi-Color Stripes (Red, Green, Yellow)',
-    price: 420.00, price_type: 'per_piece',
-    category_name: 'Nighties & Home', category_id: 4,
+    name: 'Erode Jacquard Cotton Double Bedspread & Jamakkalam',
+    description: 'Heavy Woven Double Bedsheet (90x100 inch) with 2 Pillow Covers & Bhavani Rug',
+    fabric_type: '100% Woven Cotton', gsm_count: '240 GSM Heavy',
+    available_colors: 'Blue Paisley, Maroon Floral, Striped Multi',
+    price: 580.00, price_type: 'per_piece',
+    category_name: 'Nighties, T-Shirts & Home', category_id: 4,
     image_url: '/images/home_textiles.jpg',
     is_available: 1
   },
@@ -271,53 +271,53 @@ let memoryProducts = [
     fabric_type: '100% Terry Cotton', gsm_count: '450 GSM Terry',
     available_colors: 'Royal Blue, White, Coffee Brown',
     price: 390.00, price_type: 'per_piece',
-    category_name: 'Nighties & Home', category_id: 4,
+    category_name: 'Nighties, T-Shirts & Home', category_id: 4,
     image_url: '/images/home_textiles.jpg',
     is_available: 1
   },
 
-  // CATEGORY 5: UNIFORMS (5 Authentic Products)
+  // CATEGORY 5: UNIFORMS & WORKWEAR (5 Distinct Items)
   {
     id: 21, uuid: 'p21', code: 'TX-UN01',
-    name: 'School Uniform Fabric Combo (Shirt + Pant)',
+    name: 'Boys & Girls School Uniform Combo (Shirt + Pant/Skirt)',
     description: 'Heavy Duty Yarn-dyed Poly Cotton Suiting & Shirting Uniform Sets',
     fabric_type: 'Poly Cotton Heavy', gsm_count: '220 GSM Suiting',
     available_colors: 'Navy Blue & White, Khaki, Maroon Check',
     price: 480.00, price_type: 'per_piece',
-    category_name: 'Uniforms', category_id: 5,
+    category_name: 'Uniforms & Workwear', category_id: 5,
     image_url: '/images/uniform_set.jpg',
     is_available: 1
   },
   {
     id: 22, uuid: 'p22', code: 'TX-UN02',
-    name: 'Industrial Heavy Drill Boiler Suit / Coverall',
+    name: 'Men\'s Industrial Heavy Drill Boiler Suit',
     description: 'Fire-retardant Cotton Drill Coverall with Reflective Safety Tape & Brass Zip',
     fabric_type: '100% Cotton Drill', gsm_count: '260 GSM Heavy Drill',
     available_colors: 'Navy Blue, Safety Orange, Petrol Green',
     price: 750.00, price_type: 'per_piece',
-    category_name: 'Uniforms', category_id: 5,
+    category_name: 'Uniforms & Workwear', category_id: 5,
     image_url: '/images/mens_trouser_safari.jpg',
     is_available: 1
   },
   {
     id: 23, uuid: 'p23', code: 'TX-UN03',
-    name: 'Hospital Medical Doctor & Nurse Scrubs Set',
+    name: 'Hospital Doctor & Nurse Scrubs Uniform Set',
     description: 'Antimicrobial Treated Breathable Scrub Top & Cargo Pant for Healthcare Staff',
     fabric_type: 'Poly-Viscose Spandex', gsm_count: '180 GSM Stretch',
     available_colors: 'Medical Teal, Sky Blue, Navy Blue, Wine Red',
     price: 620.00, price_type: 'per_piece',
-    category_name: 'Uniforms', category_id: 5,
+    category_name: 'Uniforms & Workwear', category_id: 5,
     image_url: '/images/uniform_set.jpg',
     is_available: 1
   },
   {
     id: 24, uuid: 'p24', code: 'TX-UN04',
-    name: 'Security Guard Safari Suit Uniform Set',
+    name: 'Men\'s Security Guard Safari Suit Uniform',
     description: 'Stiff-collar Safari Uniform with Epaulettes, Double Pockets & Badge Loop',
     fabric_type: 'Matty Poly-Viscose', gsm_count: '240 GSM Heavy',
-    available_colors: 'Z-Black, Dark Navy, Khaki, Light Brown',
+    available_colors: 'Z-Black, Dark Navy, Khaki',
     price: 690.00, price_type: 'per_piece',
-    category_name: 'Uniforms', category_id: 5,
+    category_name: 'Uniforms & Workwear', category_id: 5,
     image_url: '/images/mens_trouser_safari.jpg',
     is_available: 1
   },
@@ -328,7 +328,7 @@ let memoryProducts = [
     fabric_type: 'Mercerized Cotton Twill', gsm_count: '210 GSM',
     available_colors: 'Crisp White with Black Piping, Solid Black',
     price: 540.00, price_type: 'per_piece',
-    category_name: 'Uniforms', category_id: 5,
+    category_name: 'Uniforms & Workwear', category_id: 5,
     image_url: '/images/tailoring_work.jpg',
     is_available: 1
   }
@@ -397,14 +397,22 @@ async function initPgDatabase(pgPool) {
       ON CONFLICT DO NOTHING;
 
       INSERT INTO categories (id, merchant_id, name, code) VALUES
-        (1, 1, 'Silk & Soft Sarees', 'CAT-S'),
-        (2, 1, 'Linen & Cotton Shirtings', 'CAT-SH'),
+        (1, 1, 'Silk Collections (Men & Women)', 'CAT-S'),
+        (2, 1, 'Cotton & Linen (Men & Women)', 'CAT-SH'),
         (3, 1, 'Tailoring & Stitching Work', 'CAT-ST'),
-        (4, 1, 'Nighties & Home', 'CAT-N'),
-        (5, 1, 'Uniforms', 'CAT-UN')
+        (4, 1, 'Nighties, T-Shirts & Home', 'CAT-N'),
+        (5, 1, 'Uniforms & Workwear', 'CAT-UN')
       ON CONFLICT DO NOTHING;
 
-            UPDATE products SET image_url = CASE code
+                  UPDATE categories SET name = CASE id
+        WHEN 1 THEN 'Silk Collections (Men & Women)'
+        WHEN 2 THEN 'Cotton & Linen (Men & Women)'
+        WHEN 3 THEN 'Tailoring & Stitching Work'
+        WHEN 4 THEN 'Nighties, T-Shirts & Home'
+        WHEN 5 THEN 'Uniforms & Workwear'
+        ELSE name
+      END;
+      UPDATE products SET image_url = CASE code
         WHEN 'TX-S01' THEN '/images/saree_maroon.jpg'
         WHEN 'TX-S02' THEN '/images/saree_emerald.jpg'
         WHEN 'TX-S03' THEN '/images/saree_tussar.jpg'
@@ -434,6 +442,12 @@ async function initPgDatabase(pgPool) {
       END
       WHERE code LIKE 'TX-%' OR image_url IS NULL OR image_url = '' OR image_url LIKE '%unsplash.com%';
     `);
+        for (const mp of memoryProducts) {
+      await pool.query(
+        'UPDATE products SET name = ?, description = ?, fabric_type = ?, gsm_count = ?, available_colors = ?, price = ?, price_type = ?, image_url = ? WHERE code = ?',
+        [mp.name, mp.description, mp.fabric_type, mp.gsm_count, mp.available_colors, mp.price, mp.price_type, mp.image_url, mp.code]
+      );
+    }
     console.log('PostgreSQL database seeded for TextileHub Erode!');
   } catch (err) {
     console.error('PG Init Warning:', err.message);
@@ -676,7 +690,7 @@ app.post('/api/v1/admin/products', async (req, res) => {
 
     const catId = parseInt(category_id || 1);
     const matchedCat = memoryCategories.find(c => c.id === catId);
-    const categoryName = matchedCat ? matchedCat.name : 'Silk & Soft Sarees';
+    const categoryName = matchedCat ? matchedCat.name : 'Silk Collections (Men & Women)';
 
     const newProd = {
       id: Date.now(),

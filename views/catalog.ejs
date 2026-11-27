@@ -494,11 +494,11 @@
                     <button class="cat-chip" id="cat<%= c.id %>" onclick="filterCategory(<%= c.id %>, this)"><%= c.name %></button>
                 <% }); %>
             <% } else { %>
-                <button class="cat-chip" id="cat1" onclick="filterCategory(1, this)">Silk & Soft Sarees</button>
-                <button class="cat-chip" id="cat2" onclick="filterCategory(2, this)">Linen & Cotton Shirtings</button>
+                <button class="cat-chip" id="cat1" onclick="filterCategory(1, this)">Silk Collections (Men &amp; Women)</button>
+                <button class="cat-chip" id="cat2" onclick="filterCategory(2, this)">Cotton &amp; Linen (Men &amp; Women)</button>
                 <button class="cat-chip" id="cat3" onclick="filterCategory(3, this)">Tailoring Job Work</button>
-                <button class="cat-chip" id="cat4" onclick="filterCategory(4, this)">Nighties & Home</button>
-                <button class="cat-chip" id="cat5" onclick="filterCategory(5, this)">Uniforms</button>
+                <button class="cat-chip" id="cat4" onclick="filterCategory(4, this)">Nighties, T-Shirts &amp; Home</button>
+                <button class="cat-chip" id="cat5" onclick="filterCategory(5, this)">Uniforms &amp; Workwear</button>
             <% } %>
         </div>
 
@@ -509,9 +509,11 @@
                     const _n = String(item.name || '').toLowerCase();
                     const _cat = Number(item.category_id || 1);
                     let _gender = 'unisex';
-                    if (_cat === 1 || _c.startsWith('TX-N01') || _c.startsWith('TX-N02') || _c === 'TX-ST04' || _c === 'TX-ST05' || _n.includes('saree') || _n.includes('nighty') || _n.includes('bridal') || _n.includes('kurti')) {
+                    if (_n.includes("men's") && !_n.includes("women")) {
+                        _gender = 'male';
+                    } else if (_n.includes("women") || _n.includes("girls") || _n.includes("saree") || _n.includes("nighty") || _n.includes("bridal") || _n.includes("kurti") || _n.includes("churidhar")) {
                         _gender = 'female';
-                    } else if (_cat === 2 || _c === 'TX-ST01' || _c === 'TX-ST02' || _c === 'TX-UN02' || _c === 'TX-UN04' || _n.includes('shirting') || _n.includes('trouser') || _n.includes('safari') || _n.includes('shirt')) {
+                    } else if (_c === 'TX-S02' || _c === 'TX-S04' || _c === 'TX-SH01' || _c === 'TX-SH02' || _c === 'TX-SH05' || _c === 'TX-ST01' || _c === 'TX-ST02' || _c === 'TX-UN02' || _c === 'TX-UN04') {
                         _gender = 'male';
                     }
                 %>
