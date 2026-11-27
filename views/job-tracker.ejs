@@ -40,7 +40,8 @@
         .btn-search:hover { background: #0369a1; }
 
         /* TICKET RESULTS CARD */
-        .result-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; display: none; flex-direction: column; gap: 1.5rem; }
+        .result-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; display: none; flex-direction: column; gap: 1.5rem; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
         .pipeline { display: flex; justify-content: space-between; position: relative; margin: 2rem 0 1rem; }
         .pipeline::before { content: ''; position: absolute; top: 18px; left: 10%; right: 10%; height: 4px; background: var(--border); z-index: 1; }
