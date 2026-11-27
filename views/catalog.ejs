@@ -292,6 +292,120 @@
 
         .page-view.active { animation: fadeUpIn 0.35s ease-out; }
         .order-modal { animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* DRESSES VS PRODUCTS GROUP SWITCHER */
+        .group-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1.5rem 0.25rem;
+            flex-wrap: wrap;
+        }
+        .group-btn {
+            background: #121216;
+            color: #e4e4e7;
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            padding: 0.65rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .group-btn:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+        .group-btn.active { background: linear-gradient(135deg, #d4af37, #b45309); color: #000; border-color: #fde68a; box-shadow: 0 6px 20px rgba(212,175,55,0.3); }
+
+        /* CARD 360 BADGE */
+        .card-img-wrap { position: relative; cursor: pointer; overflow: hidden; }
+        .badge-360 {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(8, 8, 10, 0.86);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            backdrop-filter: blur(6px);
+            transition: transform 0.2s ease, background 0.2s ease;
+            z-index: 3;
+        }
+        .card-img-wrap:hover .badge-360 { transform: scale(1.08); background: var(--gold); color: #000; }
+
+        /* 360 DEGREE FLOATING SHOWCASE MODAL */
+        @keyframes float3D {
+            0%, 100% { transform: translateY(0px); filter: drop-shadow(0 20px 28px rgba(212,175,55,0.22)); }
+            50% { transform: translateY(-12px); filter: drop-shadow(0 32px 38px rgba(212,175,55,0.38)); }
+        }
+        .showcase-modal {
+            background: linear-gradient(160deg, #14141a, #0b0b0e);
+            border: 1.5px solid var(--gold);
+            border-radius: 24px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 780px;
+            color: #fff;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.9), 0 0 40px rgba(212,175,55,0.14);
+            animation: modalPopIn 0.28s ease-out;
+        }
+        .showcase-stage {
+            position: relative;
+            height: 360px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 45%, rgba(212,175,55,0.14), #08080a 72%);
+            border: 1px solid rgba(212,175,55,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: grab;
+            user-select: none;
+            perspective: 1100px;
+            touch-action: none;
+        }
+        .showcase-stage:active { cursor: grabbing; }
+        .showcase-float-wrap {
+            animation: float3D 3.6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+        }
+        .showcase-img {
+            max-height: 295px;
+            max-width: 88%;
+            border-radius: 14px;
+            border: 2px solid rgba(212,175,55,0.45);
+            object-fit: cover;
+            transition: transform 0.08s linear;
+            pointer-events: none;
+        }
+        .showcase-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        .sc-btn {
+            background: #1c1c24;
+            color: var(--gold-light);
+            border: 1px solid rgba(212,175,55,0.4);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .sc-btn:hover, .sc-btn.active { background: var(--gold); color: #000; }
     </style>
 </head>
 <body>
@@ -361,6 +475,12 @@
             <div class="mill-stat-card"><div class="mill-stat-num" data-target="50" data-suffix="+">50+</div><div class="mill-stat-lbl">Global Buyers</div></div>
         </div>
 
+        <div class="group-switcher" id="groupSwitcher">
+            <button type="button" class="group-btn active" onclick="filterGroup('all', this)">✨ All Collections (<%= products.length %>)</button>
+            <button type="button" class="group-btn" onclick="filterGroup('dresses', this)">👗 Dresses &amp; Apparel</button>
+            <button type="button" class="group-btn" onclick="filterGroup('products', this)">🧵 Fabrics &amp; Tailoring Products</button>
+        </div>
+
         <div class="categories" id="categoryChipsContainer">
             <button class="cat-chip active" id="catAll" onclick="filterCategory('all', this)">All Collections</button>
             <% if (typeof categories !== 'undefined' && categories.length > 0) { %>
@@ -381,9 +501,10 @@
                 <% products.forEach(function(item, idx) { %>
                     <div class="product-card" data-cat="<%= item.category_id || 1 %>" data-id="<%= item.id %>" id="card-<%= item.id %>">
                         <div>
-                            <div class="card-img-wrap">
+                            <div class="card-img-wrap" onclick="openShowcaseModal('<%= item.name.replace(/'/g, "\\'") %>', '<%= item.code %>', '<%= item.price %>', '<%= (item.price_type || "piece").replace("_", " ") %>', '<%= item.image_url || "/images/saree_maroon.jpg" %>', '<%= (item.fabric_type || "Cotton").replace(/'/g, "\\'") %>', '<%= (item.gsm_count || "120 GSM").replace(/'/g, "\\'") %>', '<%= (item.available_colors || "Multiple").replace(/'/g, "\\'") %>', '<%= (item.description || "").replace(/'/g, "\\'") %>', '<%= merchant.whatsapp %>')">
                                 <span class="badge-cat badge-cat-txt" data-en="<%= item.category_name || 'TEXTILE' %>"><%= item.category_name || 'TEXTILE' %></span>
-                                <img src="<%= item.image_url || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600' %>" alt="<%= item.name %>" loading="lazy">
+                                <img src="<%= item.image_url || '/images/saree_maroon.jpg' %>" alt="<%= item.name %>" loading="lazy">
+                                <span class="badge-360">🔄 360° View</span>
                             </div>
                             <div class="card-body">
                                 <div>
@@ -613,7 +734,7 @@
                                 <button type="button" class="preset-btn" onclick="setPresetImg('nighty')">👗 Cotton Nighty</button>
                                 <button type="button" class="preset-btn" onclick="setPresetImg('uniform')">🧥 Uniform</button>
                             </div>
-                            <input type="url" id="pImg" class="form-input" value="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600" required>
+                            <input type="text" id="pImg" class="form-input" value="/images/saree_maroon.jpg" required>
                         </div>
                         <button type="submit" class="btn-whatsapp" style="margin-top:0.4rem;" id="btnPubProd">Publish Design to Catalog</button>
                     </form>
@@ -1334,6 +1455,32 @@
         document.getElementById('adminDashboardContent').style.display = 'none';
     }
 
+    const DRESS_CAT_IDS = new Set(['1', '4', '5']);
+    const PRODUCT_CAT_IDS = new Set(['2', '3']);
+
+    function filterGroup(group, btn) {
+        document.querySelectorAll('.group-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+        const allChip = document.getElementById('catAll');
+        if (allChip) allChip.classList.add('active');
+
+        document.querySelectorAll('.cat-chip').forEach(chip => {
+            if (chip.id === 'catAll') { chip.style.display = 'inline-flex'; return; }
+            const cid = chip.id.replace('cat', '');
+            if (group === 'all') chip.style.display = 'inline-flex';
+            else if (group === 'dresses') chip.style.display = DRESS_CAT_IDS.has(cid) ? 'inline-flex' : 'none';
+            else chip.style.display = PRODUCT_CAT_IDS.has(cid) ? 'inline-flex' : 'none';
+        });
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            const cat = String(card.getAttribute('data-cat') || '');
+            if (group === 'all') card.style.display = 'flex';
+            else if (group === 'dresses') card.style.display = DRESS_CAT_IDS.has(cat) ? 'flex' : 'none';
+            else card.style.display = PRODUCT_CAT_IDS.has(cat) ? 'flex' : 'none';
+        });
+    }
+
     function filterCategory(catId, btn) {
         document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
         if (btn) btn.classList.add('active');
@@ -1435,11 +1582,11 @@
     
     // Quick Preset Image URLs for 1-Click Fill
     const presetImages = {
-        saree: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&auto=format&fit=crop&q=80',
-        shirting: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&auto=format&fit=crop&q=80',
-        stitching: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&auto=format&fit=crop&q=80',
-        nighty: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80',
-        uniform: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&auto=format&fit=crop&q=80'
+        saree: '/images/saree_maroon.jpg',
+        shirting: '/images/shirting_linen.jpg',
+        stitching: '/images/tailoring_work.jpg',
+        nighty: '/images/nighty_dress.jpg',
+        uniform: '/images/uniform_set.jpg'
     };
 
     function setPresetImg(type) {
@@ -1711,6 +1858,150 @@
     trackJob();
 </script>
 
+<!-- 360 DEGREE FLOATING SHOWCASE MODAL -->
+<div class="modal-overlay" id="showcaseModal" style="display:none; z-index:250;" onclick="if(event.target===this) closeShowcaseModal()">
+    <div class="showcase-modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+            <div>
+                <h3 id="scTitle" style="font-size:1.35rem; color:var(--gold-light); margin:0;">Product Showcase</h3>
+                <small id="scMeta" style="color:var(--text-muted);">Code • Fabric • Count</small>
+            </div>
+            <button type="button" onclick="closeShowcaseModal()" style="background:#27272a; color:#fff; border:none; width:34px; height:34px; border-radius:50%; font-size:1.1rem; cursor:pointer;">✕</button>
+        </div>
+
+        <div class="showcase-stage" id="scStage">
+            <div class="showcase-float-wrap">
+                <img id="scImg" class="showcase-img" src="/images/saree_maroon.jpg" alt="360 Showcase">
+            </div>
+            <div style="position:absolute; bottom:10px; left:14px; font-size:0.75rem; color:#d4af37; background:rgba(0,0,0,0.65); padding:4px 10px; border-radius:999px;">
+                Drag left/right to rotate 360° • Angle: <span id="scAngle">0°</span> • Zoom: <span id="scZoomLbl">1.0x</span>
+            </div>
+        </div>
+
+        <div class="showcase-controls">
+            <button type="button" class="sc-btn" onclick="rotateShowcase(-45)">⟲ -45°</button>
+            <button type="button" class="sc-btn" onclick="rotateShowcase(45)">⟳ +45°</button>
+            <button type="button" class="sc-btn active" id="scAutoBtn" onclick="toggleAutoSpin()">⏸ Auto Spin</button>
+            <button type="button" class="sc-btn" onclick="zoomShowcase(-0.2)">➖ Zoom Out</button>
+            <input type="range" id="scZoomRange" min="1" max="2.4" step="0.1" value="1" oninput="setShowcaseZoom(this.value)" style="width:110px; accent-color:#d4af37;">
+            <button type="button" class="sc-btn" onclick="zoomShowcase(0.2)">➕ Zoom In</button>
+            <button type="button" class="sc-btn" onclick="resetShowcase()">↺ Reset</button>
+        </div>
+
+        <p id="scDesc" style="margin-top:0.9rem; font-size:0.86rem; color:#d4d4d8;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.9rem; flex-wrap:wrap; gap:0.75rem;">
+            <div>
+                <span id="scPrice" style="font-family:var(--font-head); font-size:1.5rem; color:var(--gold-light); font-weight:700;">₹0.00</span>
+                <span id="scPriceType" style="font-size:0.8rem; color:var(--text-muted);"></span>
+            </div>
+            <button type="button" class="btn-whatsapp" id="scOrderBtn" style="width:auto; padding:0.65rem 1.4rem;">Order via WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let scRotY = 0;
+    let scZoom = 1;
+    let scAutoSpin = true;
+    let scSpinTimer = null;
+    let scDragging = false;
+    let scLastX = 0;
+
+    function applyShowcaseTransform() {
+        const img = document.getElementById('scImg');
+        if (!img) return;
+        img.style.transform = `rotateY(${scRotY}deg) scale(${scZoom})`;
+        const norm = ((Math.round(scRotY) % 360) + 360) % 360;
+        document.getElementById('scAngle').textContent = `${norm}°`;
+        document.getElementById('scZoomLbl').textContent = `${Number(scZoom).toFixed(1)}x`;
+        document.getElementById('scZoomRange').value = String(scZoom);
+    }
+
+    function openShowcaseModal(name, code, price, priceType, imgUrl, fabric, gsm, colors, desc, whatsapp) {
+        document.getElementById('scTitle').textContent = name;
+        document.getElementById('scMeta').textContent = `Code: ${code} • ${fabric} • ${gsm} • Colors: ${colors}`;
+        document.getElementById('scImg').src = imgUrl || '/images/saree_maroon.jpg';
+        document.getElementById('scDesc').textContent = desc || '';
+        document.getElementById('scPrice').textContent = `₹${parseFloat(price).toFixed(2)}`;
+        document.getElementById('scPriceType').textContent = `/ ${priceType}`;
+        document.getElementById('scOrderBtn').onclick = () => {
+            closeShowcaseModal();
+            openOrderModal(name, code, price, whatsapp);
+        };
+        scRotY = 0;
+        scZoom = 1;
+        scAutoSpin = true;
+        document.getElementById('scAutoBtn').textContent = '⏸ Auto Spin';
+        document.getElementById('scAutoBtn').classList.add('active');
+        applyShowcaseTransform();
+        document.getElementById('showcaseModal').style.display = 'flex';
+        startSpinLoop();
+    }
+
+    function closeShowcaseModal() {
+        document.getElementById('showcaseModal').style.display = 'none';
+        if (scSpinTimer) { clearInterval(scSpinTimer); scSpinTimer = null; }
+    }
+
+    function startSpinLoop() {
+        if (scSpinTimer) clearInterval(scSpinTimer);
+        scSpinTimer = setInterval(() => {
+            if (scAutoSpin && !scDragging) {
+                scRotY += 1.2;
+                applyShowcaseTransform();
+            }
+        }, 30);
+    }
+
+    function toggleAutoSpin() {
+        scAutoSpin = !scAutoSpin;
+        const btn = document.getElementById('scAutoBtn');
+        btn.textContent = scAutoSpin ? '⏸ Auto Spin' : '▶ Auto Spin';
+        btn.classList.toggle('active', scAutoSpin);
+    }
+
+    function rotateShowcase(delta) {
+        scAutoSpin = false;
+        document.getElementById('scAutoBtn').textContent = '▶ Auto Spin';
+        document.getElementById('scAutoBtn').classList.remove('active');
+        scRotY += delta;
+        applyShowcaseTransform();
+    }
+
+    function zoomShowcase(delta) {
+        scZoom = Math.min(2.4, Math.max(1.0, Number(scZoom) + delta));
+        applyShowcaseTransform();
+    }
+
+    function setShowcaseZoom(val) {
+        scZoom = Math.min(2.4, Math.max(1.0, parseFloat(val) || 1));
+        applyShowcaseTransform();
+    }
+
+    function resetShowcase() {
+        scRotY = 0;
+        scZoom = 1;
+        applyShowcaseTransform();
+    }
+
+    (function bindShowcaseDrag() {
+        const stage = document.getElementById('scStage');
+        if (!stage) return;
+        stage.addEventListener('pointerdown', (e) => { scDragging = true; scLastX = e.clientX; });
+        window.addEventListener('pointermove', (e) => {
+            if (!scDragging) return;
+            const dx = e.clientX - scLastX;
+            scLastX = e.clientX;
+            scRotY += dx * 0.7;
+            applyShowcaseTransform();
+        });
+        window.addEventListener('pointerup', () => { scDragging = false; });
+        stage.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            zoomShowcase(e.deltaY < 0 ? 0.1 : -0.1);
+        }, { passive: false });
+    })();
+</script>
 <div style="text-align:center; padding:1.5rem 0; color:#52525b; font-size:0.75rem;">
     <a href="#adminView" onclick="document.getElementById('btnTabAdmin').style.display='flex'; switchTab('adminView'); return false;" style="color:#52525b; text-decoration:none; opacity:0.6;">🔒 Merchant Owner Portal Login</a>
 </div>

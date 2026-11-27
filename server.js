@@ -57,7 +57,7 @@ let memoryProducts = [
     available_colors: 'Maroon, Royal Blue, Bottle Green, Mustard Gold',
     price: 1850.00, price_type: 'per_piece',
     category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/saree_maroon.jpg',
     is_available: 1
   },
   {
@@ -68,7 +68,7 @@ let memoryProducts = [
     available_colors: 'Crimson Red, Rani Pink, Emerald Green, Golden Yellow',
     price: 3450.00, price_type: 'per_piece',
     category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/saree_emerald.jpg',
     is_available: 1
   },
   {
@@ -79,7 +79,7 @@ let memoryProducts = [
     available_colors: 'Peacock Blue, Pastel Lavender, Coral Peach, Teal',
     price: 1450.00, price_type: 'per_piece',
     category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: 'https://images.unsplash.com/photo-1610030469668-932d56a3378d?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/saree_maroon.jpg',
     is_available: 1
   },
   {
@@ -90,7 +90,7 @@ let memoryProducts = [
     available_colors: 'Mango Yellow, Dark Violet, Copper Brown, Navy Blue',
     price: 980.00, price_type: 'per_piece',
     category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/saree_emerald.jpg',
     is_available: 1
   },
   {
@@ -101,7 +101,7 @@ let memoryProducts = [
     available_colors: 'Beige Cream, Rust Orange, Olive Grey, Maroon',
     price: 1250.00, price_type: 'per_piece',
     category_name: 'Silk & Soft Sarees', category_id: 1,
-    image_url: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/saree_maroon.jpg',
     is_available: 1
   },
 
@@ -114,7 +114,7 @@ let memoryProducts = [
     available_colors: 'White, Sky Blue, Pastel Pink, Natural Olive',
     price: 380.00, price_type: 'per_meter',
     category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/shirting_linen.jpg',
     is_available: 1
   },
   {
@@ -125,7 +125,7 @@ let memoryProducts = [
     available_colors: 'Classic White, Light Grey, Royal Navy, Mint Green',
     price: 290.00, price_type: 'per_meter',
     category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/shirting_linen.jpg',
     is_available: 1
   },
   {
@@ -136,7 +136,7 @@ let memoryProducts = [
     available_colors: 'Indigo Blue, Khaki Brown, Off-White, Charcoal',
     price: 195.00, price_type: 'per_meter',
     category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/shirting_linen.jpg',
     is_available: 1
   },
   {
@@ -147,7 +147,7 @@ let memoryProducts = [
     available_colors: 'Navy-Red Check, Blue-White Micro, Green Check',
     price: 175.00, price_type: 'per_meter',
     category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/shirting_linen.jpg',
     is_available: 1
   },
   {
@@ -158,7 +158,7 @@ let memoryProducts = [
     available_colors: 'Dark Indigo, Washed Denim Blue, Sky Dobby',
     price: 240.00, price_type: 'per_meter',
     category_name: 'Linen & Cotton Shirtings', category_id: 2,
-    image_url: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/shirting_linen.jpg',
     is_available: 1
   },
 
@@ -171,7 +171,7 @@ let memoryProducts = [
     available_colors: 'Slim Fit / Regular Fit',
     price: 280.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/tailoring_work.jpg',
     is_available: 1
   },
   {
@@ -182,7 +182,7 @@ let memoryProducts = [
     available_colors: 'Custom Waist & Length',
     price: 320.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/tailoring_work.jpg',
     is_available: 1
   },
   {
@@ -193,7 +193,7 @@ let memoryProducts = [
     available_colors: 'Any Standard Uniform',
     price: 180.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/tailoring_work.jpg',
     is_available: 1
   },
   {
@@ -204,7 +204,7 @@ let memoryProducts = [
     available_colors: 'Matching Saree Fabric',
     price: 1200.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/saree_emerald.jpg',
     is_available: 1
   },
   {
@@ -215,7 +215,7 @@ let memoryProducts = [
     available_colors: 'Custom Body Measurement',
     price: 350.00, price_type: 'per_stitching',
     category_name: 'Tailoring & Stitching Work', category_id: 3,
-    image_url: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/saree_maroon.jpg',
     is_available: 1
   },
 
@@ -228,7 +228,7 @@ let memoryProducts = [
     available_colors: 'Floral Pink, Cyan, Violet, Maroon',
     price: 290.00, price_type: 'per_piece',
     category_name: 'Nighties & Home', category_id: 4,
-    image_url: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/nighty_dress.jpg',
     is_available: 1
   },
   {
@@ -239,7 +239,7 @@ let memoryProducts = [
     available_colors: 'Teal Blue, Mustard, Berry Pink, Indigo',
     price: 350.00, price_type: 'per_piece',
     category_name: 'Nighties & Home', category_id: 4,
-    image_url: 'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/nighty_dress.jpg',
     is_available: 1
   },
   {
@@ -250,7 +250,7 @@ let memoryProducts = [
     available_colors: 'Blue Paisley, Maroon Floral, Geometric Gold',
     price: 580.00, price_type: 'per_piece',
     category_name: 'Nighties & Home', category_id: 4,
-    image_url: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/nighty_dress.jpg',
     is_available: 1
   },
   {
@@ -261,7 +261,7 @@ let memoryProducts = [
     available_colors: 'Multi-Color Stripes (Red, Green, Yellow)',
     price: 420.00, price_type: 'per_piece',
     category_name: 'Nighties & Home', category_id: 4,
-    image_url: 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/nighty_dress.jpg',
     is_available: 1
   },
   {
@@ -272,7 +272,7 @@ let memoryProducts = [
     available_colors: 'Royal Blue, White, Coffee Brown',
     price: 390.00, price_type: 'per_piece',
     category_name: 'Nighties & Home', category_id: 4,
-    image_url: 'https://images.unsplash.com/photo-1616627547584-bf28cee262db?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/nighty_dress.jpg',
     is_available: 1
   },
 
@@ -285,7 +285,7 @@ let memoryProducts = [
     available_colors: 'Navy Blue & White, Khaki, Maroon Check',
     price: 480.00, price_type: 'per_piece',
     category_name: 'Uniforms', category_id: 5,
-    image_url: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/uniform_set.jpg',
     is_available: 1
   },
   {
@@ -296,7 +296,7 @@ let memoryProducts = [
     available_colors: 'Navy Blue, Safety Orange, Petrol Green',
     price: 750.00, price_type: 'per_piece',
     category_name: 'Uniforms', category_id: 5,
-    image_url: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/uniform_set.jpg',
     is_available: 1
   },
   {
@@ -307,7 +307,7 @@ let memoryProducts = [
     available_colors: 'Medical Teal, Sky Blue, Navy Blue, Wine Red',
     price: 620.00, price_type: 'per_piece',
     category_name: 'Uniforms', category_id: 5,
-    image_url: 'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/uniform_set.jpg',
     is_available: 1
   },
   {
@@ -318,7 +318,7 @@ let memoryProducts = [
     available_colors: 'Z-Black, Dark Navy, Khaki, Light Brown',
     price: 690.00, price_type: 'per_piece',
     category_name: 'Uniforms', category_id: 5,
-    image_url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/shirting_linen.jpg',
     is_available: 1
   },
   {
@@ -329,7 +329,7 @@ let memoryProducts = [
     available_colors: 'Crisp White with Black Piping, Solid Black',
     price: 540.00, price_type: 'per_piece',
     category_name: 'Uniforms', category_id: 5,
-    image_url: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&auto=format&fit=crop&q=80',
+    image_url: '/images/uniform_set.jpg',
     is_available: 1
   }
 ];
@@ -403,6 +403,17 @@ async function initPgDatabase(pgPool) {
         (4, 1, 'Nighties & Home', 'CAT-N'),
         (5, 1, 'Uniforms', 'CAT-UN')
       ON CONFLICT DO NOTHING;
+
+      UPDATE products SET image_url = CASE
+        WHEN category_id = 1 AND (id % 2 = 0) THEN '/images/saree_emerald.jpg'
+        WHEN category_id = 1 THEN '/images/saree_maroon.jpg'
+        WHEN category_id = 2 THEN '/images/shirting_linen.jpg'
+        WHEN category_id = 3 THEN '/images/tailoring_work.jpg'
+        WHEN category_id = 4 THEN '/images/nighty_dress.jpg'
+        WHEN category_id = 5 THEN '/images/uniform_set.jpg'
+        ELSE '/images/saree_maroon.jpg'
+      END
+      WHERE image_url IS NULL OR image_url = '' OR image_url LIKE '%unsplash.com%';
     `);
     console.log('PostgreSQL database seeded for TextileHub Erode!');
   } catch (err) {
@@ -661,7 +672,7 @@ app.post('/api/v1/admin/products', async (req, res) => {
       price_type: price_type || 'per_piece',
       category_name: categoryName,
       category_id: catId,
-      image_url: image_url || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&auto=format&fit=crop&q=80',
+      image_url: image_url || '/images/saree_maroon.jpg',
       is_available: 1
     };
 
